@@ -21,4 +21,4 @@ export LD_LIBRARY_PATH=/usr/lib64:/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 export PYOPENGL_PLATFORM=egl
 export MUJOCO_GL=egl
 
-python -u /ari/users/eodubek/VLA_Project/eval_closed_loop_100k.py
+python -u /ari/users/eodubek/VLA_Project/eval_closed_loop_lora.py
