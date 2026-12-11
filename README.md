@@ -44,10 +44,11 @@ Foundational Vision-Language-Action (VLA) models capture broad visual-language p
 ├── scripts/
 │   ├── train_lora_100k.py
 │   ├── train_dora_100k.py
+│   └── eval_closed_loop_lora.py
 │   └── eval_closed_loop_dora.py
 ├── slurm/
 │   ├── run_lora_train_100k.sh
-│   └── run_eval_100k.sh
+│   └── run_eval_lora.sh
 ├── .gitignore
 ├── requirements.txt
 └── README.md
