@@ -1,6 +1,6 @@
 # Parameter-Efficient Adaptation of Pretrained Vision-Language-Action Models for Robotic Manipulation
 
-Graduate term project for **BLG - Deep Learning** at **Istanbul Technical University (ITU)**, investigating parameter-efficient fine-tuning (**LoRA** vs. **DoRA**) of **OpenVLA-7B** on **LIBERO** robotic manipulation tasks using the **UHEM Altay HPC** cluster[cite: 1, 2, 3, 4].
+Graduate term project for **BLG - Deep Learning** at **Istanbul Technical University (ITU)**, investigating parameter-efficient fine-tuning (**LoRA** vs. **DoRA**) of **OpenVLA-7B** on **LIBERO** robotic manipulation tasks using the **UHEM Altay HPC** cluster.
 
 ## Authors
 - **Ebrar Ödübek** (odubek19@itu.edu.tr)
