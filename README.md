@@ -18,7 +18,7 @@ Foundational Vision-Language-Action (VLA) models capture broad visual-language p
 ![OpenVLA Architecture](openvla_model.jpg)
 
 ### LIBERO Task Suites
-![LIBERO Benchmark Suites](LIBERO.jpg)
+![LIBERO Benchmark Suites](LIBERO.png)
 
 ## Experimental Results (100k Steps, 10 Trials / Task)
 
@@ -41,11 +41,6 @@ Foundational Vision-Language-Action (VLA) models capture broad visual-language p
 
 ## Repository Structure
 ```text
-├── assets/
-│   ├── birlesik_resim_dora.png
-│   ├── birlesik_resim.png
-│   ├── LIBERO_2.jpg
-│   └── openvla_model_2.jpg
 ├── scripts/
 │   ├── train_lora_100k.py
 │   ├── train_dora_100k.py
