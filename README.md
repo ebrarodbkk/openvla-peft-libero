@@ -4,7 +4,7 @@ Graduate term project for **BLG - Deep Learning** at **Istanbul Technical Univer
 
 ## Authors
 - **Ebrar Ödübek** (odubek19@itu.edu.tr)
-- **Anıl Can Ateş** (atesa19@itu.edu.tr)
+- **Anıl Can Ateş** 
 
 ## Overview
 Foundational Vision-Language-Action (VLA) models capture broad visual-language priors but often suffer from low zero-shot success rates on spatially precise manipulation tasks due to domain shift and action-space alignment gaps. In this study:
