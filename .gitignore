@@ -1,0 +1,16 @@
+﻿checkpoints/
+outputs/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.out
+*.err
+*.png
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store

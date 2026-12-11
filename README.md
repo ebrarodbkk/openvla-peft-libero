@@ -1,0 +1,47 @@
+﻿# Parameter-Efficient Adaptation of Pretrained Vision-Language-Action Models for Robotic Manipulation
+
+Graduate term project for **BLG - Deep Learning** at **Istanbul Technical University (TÜ)**, investigating parameter-efficient fine-tuning (**LoRA** vs. **DoRA**) of **OpenVLA-7B** on **LIBERO** robotic manipulation tasks using the **UHEM Altay HPC** cluster.
+
+## Authors
+- **Ebrar Ödübek** (odubek19@itu.edu.tr)
+- **Anıl Can Ateş** (atesa19@itu.edu.tr)
+
+## Overview
+Foundational Vision-Language-Action (VLA) models capture broad visual-language priors but often suffer from low zero-shot success rates on spatially precise manipulation tasks due to domain shift and action-space alignment gaps. In this study:
+1. LIBERO demonstrations were converted to **RLDS** format with no-op frame filtering, focusing on two tasks: `"turn on the stove"` and `"put the bowl on the stove"`.
+2. Pretrained `openvla/openvla-7b` was evaluated in a **zero-shot** setting and fine-tuned for **100,000 steps** using **LoRA** and **DoRA** (`r=32`, `lora_alpha=16`, targeting `q_proj`, `k_proj`, `v_proj`, `o_proj`).
+3. Closed-loop evaluations were conducted in LIBERO (10 trials per task, up to 2,000 steps).
+
+## Experimental Results (100k Steps, 10 Trials / Task)
+
+| Task | Policy | Success Rate | Avg. Steps |
+| :--- | :--- | :---: | :---: |
+| `turn on the stove` | Zero-Shot | 0.0% | N/A |
+| `turn on the stove` | LoRA (100k) | 10.0% | 344.0 |
+| `turn on the stove` | DoRA (100k) | 20.0% | 255.5 |
+| `put the bowl on the stove` | Zero-Shot | 0.0% | N/A |
+| `put the bowl on the stove` | LoRA (100k) | 0.0% | N/A |
+| `put the bowl on the stove` | DoRA (100k) | 0.0% | N/A |
+
+- **Compute & Stack:** UHEM Altay HPC (`NVIDIA A100-SXM4-80GB`, `AMD EPYC 7742`), Python 3.10, PyTorch 2.x, Transformers 4.40.0, PEFT, TFDS, Slurm.
+
+## Repository Structure
+```text
+├── scripts/
+│   ├── train_lora_100k.py
+│   ├── train_dora_100k.py
+│   └── eval_closed_loop_dora.py
+├── slurm/
+│   ├── run_lora_train_100k.sh
+│   └── run_eval_100k.sh
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## Usage
+### Slurm Training & Evaluation (UHEM Altay)
+```bash
+sbatch slurm/run_lora_train_100k.sh
+sbatch slurm/run_eval_100k.sh
+```
