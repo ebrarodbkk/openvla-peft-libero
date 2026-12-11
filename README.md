@@ -15,10 +15,10 @@ Foundational Vision-Language-Action (VLA) models capture broad visual-language p
 ## Architecture & Benchmark Overview
 
 ### OpenVLA-7B Architecture
-![OpenVLA Architecture](assets/openvla_model_2.jpg)[cite: 20]
+![OpenVLA Architecture](openvla_model_2.jpg)[cite: 20]
 
 ### LIBERO Task Suites
-![LIBERO Benchmark Suites](assets/LIBERO_2.jpg)[cite: 19]
+![LIBERO Benchmark Suites](LIBERO_2.jpg)[cite: 19]
 
 ## Experimental Results (100k Steps, 10 Trials / Task)
 
@@ -36,8 +36,8 @@ Foundational Vision-Language-Action (VLA) models capture broad visual-language p
 ## Qualitative Rollout Comparison
 | Method | Rollout Comparison (`a` vs. `b`) |
 | :--- | :--- |
-| **DoRA** | ![DoRA Rollout Comparison](assets/birlesik_resim_dora.png) |
-| **LoRA / Baseline** | ![Rollout Comparison](assets/birlesik_resim.png)[cite: 17, 18]
+| **DoRA** | ![DoRA Rollout Comparison](birlesik_resim_dora.png) |
+| **LoRA / Baseline** | ![Rollout Comparison](birlesik_resim.png)[cite: 17, 18]
 
 ## Repository Structure
 ```text
