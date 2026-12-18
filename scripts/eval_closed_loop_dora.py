@@ -3,6 +3,11 @@ import sys
 import time
 import numpy as np
 from PIL import Image
+import torch
+from transformers import AutoProcessor
+from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
+from peft import PeftModel
+from libero.libero.envs.env_wrapper import ControlEnv
 
 # Grafik motoru kilitlerini cluster modunda esnet
 os.environ["PYOPENGL_PLATFORM"] = "egl"
@@ -17,12 +22,6 @@ libero_parent = os.path.join(project_root, "LIBERO")
 sys.path.insert(0, prismatic_parent)                          
 sys.path.insert(0, libero_parent)                             
 sys.path.insert(0, os.path.join(libero_parent, "libero"))     
-
-import torch
-from transformers import AutoProcessor
-from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
-from peft import PeftModel
-from libero.libero.envs.env_wrapper import ControlEnv
 
 def run_vla_dora_eval():
     output_dir = "/ari/users/eodubek/VLA_Project/outputs"
