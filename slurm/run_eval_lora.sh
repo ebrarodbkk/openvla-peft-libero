@@ -10,7 +10,7 @@
 #SBATCH -o /ari/users/eodubek/VLA_Project/outputs/eval_100k_%j.out
 #SBATCH -e /ari/users/eodubek/VLA_Project/outputs/eval_100k_%j.err
 
-echo "🚀 Starting OpenVLA 100k Checked Closed-Loop Evaluation Suite (2000 Max Steps): $(date)"
+echo "Starting OpenVLA 100k Checked Closed-Loop Evaluation Suite (2000 Max Steps): $(date)"
 
 eval "$(conda shell.bash hook)"
 conda activate vla_env
