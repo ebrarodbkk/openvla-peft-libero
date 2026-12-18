@@ -2,6 +2,14 @@ import os
 import sys
 import time
 import shutil
+import torch
+import numpy as np
+import tensorflow_datasets as tfds
+from PIL import Image 
+from transformers import AutoProcessor
+from peft import LoraConfig, get_peft_model
+from torch.utils.data import IterableDataset, DataLoader
+from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
 
 # --- FIXED PYTHON PATH ---
 project_root = "/ari/users/eodubek/VLA_Project"
@@ -12,25 +20,16 @@ sys.path.insert(0, prismatic_parent)
 sys.path.insert(0, libero_parent)                             
 sys.path.insert(0, os.path.join(libero_parent, "libero"))     
 
-import torch
-import numpy as np
-import tensorflow_datasets as tfds
-from PIL import Image 
-from transformers import AutoProcessor
-from peft import LoraConfig, get_peft_model
-from torch.utils.data import IterableDataset, DataLoader
-from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
-
 def print_academic_header(lora_config, targets, max_steps):
     print("\n" + "="*85)
-    print("🎓 ITU DEEP LEARNING DoRA TRAINING REPORT - 2 TARGET TASKS 🎓")
+    print("ITU DEEP LEARNING DoRA TRAINING REPORT - 2 TARGET TASKS ")
     print("="*85)
-    print(f"📋 Timestamp           : {time.strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"🔄 Training Mode       : TWO-TASK WEIGHT-DECOMPOSED LoRA (DoRA)")
-    print(f"⚡ Target Total Steps  : {max_steps}")
-    print(f"🧮 Compute Device (GPU): {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}")
+    print(f"Timestamp           : {time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Training Mode       : TWO-TASK WEIGHT-DECOMPOSED LoRA (DoRA)")
+    print(f"Target Total Steps  : {max_steps}")
+    print(f" Compute Device (GPU): {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}")
     print("-"*85)
-    print("🎯 TARGET ROBOTIC TASKS:")
+    print("TARGET ROBOTIC TASKS:")
     for idx, prompt in enumerate(targets, 1):
         print(f"  {idx}. '{prompt}'")
     print("="*85 + "\n")
@@ -63,7 +62,7 @@ for name, param in model.named_parameters():
     if "dora_magnitude" in name:
         param.data = param.data.to(torch.bfloat16)
 
-# 🎯 TAM İSTEDİĞİN GİBİ ODAKLANDIĞIMIZ 2 ANA GÖREV AKTİF
+
 target_prompts = [
     "put the bowl on the stove",
     "turn on the stove"
@@ -121,7 +120,7 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=lr_rate, weight_decay=0.01)
 step_count = 0 
 saved_checkpoints = [] 
 
-print(f"🔥 Infinite Tokenized DoRA Cross-Entropy Pipeline Activated. 2-Task focus mode.")
+print(f"Infinite Tokenized DoRA Cross-Entropy Pipeline Activated. 2-Task focus mode.")
 start_time = time.time()
 model.train()
 
@@ -171,22 +170,22 @@ while step_count < MAX_STEPS:
             elapsed = time.time() - start_time
             steps_per_sec = step_count / elapsed if elapsed > 0 else 0
             vram_used = torch.cuda.memory_allocated(0) / (1024 ** 3) if torch.cuda.is_available() else 0
-            print(f"📊 [Step {step_count:06d}/{MAX_STEPS}] | DoRA Cross-Entropy Loss: {loss.item():.6f} | Throughput: {steps_per_sec:.2f} steps/s | VRAM: {vram_used:.2f} GB")
+            print(f" [Step {step_count:06d}/{MAX_STEPS}] | DoRA Cross-Entropy Loss: {loss.item():.6f} | Throughput: {steps_per_sec:.2f} steps/s | VRAM: {vram_used:.2f} GB")
             sys.stdout.flush()
             
         if step_count % 10000 == 0:
             checkpoint_path = os.path.join(output_dir, f"checkpoint_step_{step_count}")
             model.save_pretrained(checkpoint_path)
-            print(f"\n💾 [CHECKPOINT] Step {step_count} DoRA weights saved successfully.")
+            print(f"\n [CHECKPOINT] Step {step_count} DoRA weights saved successfully.")
             saved_checkpoints.append(checkpoint_path)
             
             if len(saved_checkpoints) > 2:
                 oldest_checkpoint = saved_checkpoints.pop(0)
                 if os.path.exists(oldest_checkpoint):
                     shutil.rmtree(oldest_checkpoint)
-                    print(f"🗑️ [QUOTA CLEANUP] Deleted old checkpoint to save space: {oldest_checkpoint}\n")
+                    print(f" [QUOTA CLEANUP] Deleted old checkpoint to save space: {oldest_checkpoint}\n")
             sys.stdout.flush()
 
 final_path = os.path.join(output_dir, "final_dora_weights_100k")
 model.save_pretrained(final_path)
-print(f"\n🎉 100.000 Steps DoRA Marathon Completed! Weights sealed at: {final_path}")
+print(f"\n 100.000 Steps DoRA Marathon Completed! Weights sealed at: {final_path}")
