@@ -10,7 +10,7 @@
 #SBATCH -o /ari/users/eodubek/VLA_Project/outputs/train_100k_%j.out
 #SBATCH -e /ari/users/eodubek/VLA_Project/outputs/train_100k_%j.err
 
-echo "🏋️‍♂️ Starting OpenVLA LoRA 100k Steps Training Marathon: $(date)"
+echo "Starting OpenVLA LoRA 100k Steps Training Marathon: $(date)"
 
 eval "$(conda shell.bash hook)"
 conda activate vla_env
