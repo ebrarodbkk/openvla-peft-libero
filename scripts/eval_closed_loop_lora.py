@@ -3,6 +3,11 @@ import sys
 import time
 import numpy as np
 from PIL import Image
+import torch
+from transformers import AutoProcessor
+from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
+from peft import PeftModel
+from libero.libero.envs.env_wrapper import ControlEnv
 
 # Grafik motoru kilitlerini cluster modunda esnet
 os.environ["PYOPENGL_PLATFORM"] = "egl"
@@ -18,12 +23,6 @@ sys.path.insert(0, prismatic_parent)
 sys.path.insert(0, libero_parent)                             
 sys.path.insert(0, os.path.join(libero_parent, "libero"))     
 
-import torch
-from transformers import AutoProcessor
-from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
-from peft import PeftModel
-from libero.libero.envs.env_wrapper import ControlEnv
-
 def run_vla_lora_eval_100k():
     output_dir = "/ari/users/eodubek/VLA_Project/outputs"
     os.makedirs(output_dir, exist_ok=True)
@@ -33,7 +32,7 @@ def run_vla_lora_eval_100k():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     
     print("\n" + "="*85)
-    print("🎓 ITU DEEP LEARNING LORA EVALUATION PIPELINE - 100K 2000-STEPS GOLDEN OPTIMIZATION 🎓")
+    print("ITU DEEP LEARNING LORA EVALUATION PIPELINE - 100K 2000-STEPS GOLDEN OPTIMIZATION ")
     print("="*85)
     sys.stdout.flush()
     
@@ -62,14 +61,13 @@ def run_vla_lora_eval_100k():
     ]
 
     NUM_TRIALS = 10  
-    # 🎯 TAM İSTEDİĞİN GİBİ ALTIN ORAN: 2000 ADIM
     MAX_STEPS = 2000  
     task_reports = {}
 
     for task in tasks:
         print("\n" + "-"*85)
-        print(f"🎬 CLOSED-LOOP EVALUATING TASK: {task['name'].upper()}")
-        print(f"📝 Prompt Instruction: '{task['prompt']}'")
+        print(f"CLOSED-LOOP EVALUATING TASK: {task['name'].upper()}")
+        print(f"Prompt Instruction: '{task['prompt']}'")
         print("-"*85)
         sys.stdout.flush()
         
@@ -137,19 +135,19 @@ def run_vla_lora_eval_100k():
                         input_img.save(img_path)
                         break
                         
-                    # 🎯 KORUYUCU KİLİT: Simülasyon bittiyse döngüyü güvenle kır, sıradaki trial'a geç
+                    # KORUYUCU KİLİT: Simülasyon bittiyse döngüyü güvenle kır, sıradaki trial'a geç
                     if done:
                         break
                 
                 if trial_success:
                     task_success_count += 1
-                    print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: SUCCESS ✅ | Completed in {step+1} steps.")
+                    print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: SUCCESS  | Completed in {step+1} steps.")
                 else:
-                    print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: FAILED  ❌ | Reached limit or env terminated at {step+1} steps.")
+                    print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: FAILED   | Reached limit or env terminated at {step+1} steps.")
                 sys.stdout.flush()
 
             except Exception as e:
-                print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: EXCEPTION ERROR 💥 | {e}")
+                print(f"  ├─ Trial {trial+1:02d}/{NUM_TRIALS}: EXCEPTION ERROR  | {e}")
                 sys.stdout.flush()
             finally:
                 if 'env' in locals(): env.close()
@@ -174,7 +172,7 @@ def run_vla_lora_eval_100k():
         }
 
     print("\n" + "="*95)
-    print("🏆 FINAL 100K OPENVLA LoRA CLOSED-LOOP PERFORMANCE MATRIX (2000 STEPS) 🏆")
+    print("FINAL 100K OPENVLA LoRA CLOSED-LOOP PERFORMANCE MATRIX (2000 STEPS) ")
     print("="*95)
     print(f"{'Task Name':<25} | {'Success Rate':<12} | {'Avg Steps':<10} | {'Latency (ms)':<13} | {'Action Range (Min/Max)':<22}")
     print("-"*95)
